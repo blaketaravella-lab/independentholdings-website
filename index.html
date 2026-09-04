@@ -3,171 +3,962 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Independent Holdings, LLC</title>
 
+  <meta
+    name="description"
+    content="Independent Holdings, LLC builds thoughtful technology products designed to solve real-world problems."
+  >
+
   <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --line: #e7e9f0;
+      --surface: #ffffff;
+      --background: #f8f9fc;
+
+      --purple: #6d5bd0;
+      --purple-dark: #5545b7;
+      --purple-soft: #f0edff;
+
+      --green: #77c66e;
+      --green-soft: #edf9eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f7f8fb;
-      color: #1f2937;
+      font-family:
+        Inter,
+        ui-sans-serif,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      background: var(--background);
+      color: var(--ink);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
     }
 
     header {
-      background: #ffffff;
-      border-bottom: 1px solid #e5e7eb;
-      padding: 20px 24px;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
     }
 
     .nav {
-      max-width: 1000px;
-      margin: 0 auto;
+      min-height: 76px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 30px;
     }
 
-    .company {
+    .brand {
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--purple);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(
+          circle at 80% 20%,
+          rgba(109, 91, 208, 0.15),
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 90% 80%,
+          rgba(119, 198, 110, 0.14),
+          transparent 28%
+        ),
+        linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #f8f9fc 100%
+        );
+    }
+
+    .hero-inner {
+      min-height: 570px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 70px;
+      padding-top: 80px;
+      padding-bottom: 90px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      background: var(--purple-soft);
+      border-radius: 999px;
+      color: var(--purple-dark);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 720px;
+      font-size: clamp(48px, 6vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+    }
+
+    .hero-copy {
+      margin: 28px 0 0;
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 750;
+      transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button-primary {
+      color: #ffffff;
+      background: var(--purple);
+      box-shadow: 0 10px 24px rgba(109, 91, 208, 0.2);
+    }
+
+    .button-primary:hover {
+      background: var(--purple-dark);
+    }
+
+    .button-secondary {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-orb {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background:
+        linear-gradient(
+          145deg,
+          rgba(109, 91, 208, 0.12),
+          rgba(119, 198, 110, 0.15)
+        );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .visual-card {
+      width: 260px;
+      min-height: 260px;
+      background: #ffffff;
+      border: 1px solid rgba(109, 91, 208, 0.12);
+      border-radius: 32px;
+      box-shadow: 0 30px 70px rgba(43, 38, 91, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(3deg);
+    }
+
+    .visual-card img {
+      width: 175px;
+      height: 175px;
+      object-fit: contain;
+      border-radius: 36px;
+    }
+
+    .floating-dot {
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .dot-one {
+      width: 24px;
+      height: 24px;
+      background: var(--green);
+      top: 35px;
+      right: 40px;
+    }
+
+    .dot-two {
+      width: 15px;
+      height: 15px;
+      background: var(--purple);
+      bottom: 45px;
+      left: 35px;
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-white {
+      background: #ffffff;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin-bottom: 45px;
+    }
+
+    .section-label {
+      margin-bottom: 12px;
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(34px, 4vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.04em;
+    }
+
+    .section-heading p {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .product-card {
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      min-height: 410px;
+      background:
+        linear-gradient(
+          135deg,
+          #f1eeff 0%,
+          #ffffff 55%,
+          #eff9ed 100%
+        );
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      box-shadow: 0 20px 50px rgba(24, 32, 51, 0.07);
+    }
+
+    .product-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 55px;
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(109, 91, 208, 0.13),
+          transparent 58%
+        );
+    }
+
+    .product-icon {
+      width: min(230px, 70%);
+      border-radius: 44px;
+      box-shadow: 0 25px 55px rgba(54, 45, 120, 0.2);
+    }
+
+    .product-content {
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .product-tag {
+      align-self: flex-start;
+      margin-bottom: 20px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: #3f8a3b;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .product-content h3 {
+      margin: 0;
+      font-size: 42px;
+      letter-spacing: -0.04em;
+    }
+
+    .product-subtitle {
+      margin: 10px 0 20px;
+      color: var(--purple);
       font-size: 20px;
       font-weight: 700;
     }
 
-    .nav a {
-      color: #4f46e5;
-      text-decoration: none;
-      margin-left: 20px;
-    }
-
-    .hero {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 80px 24px 60px;
-    }
-
-    .hero h1 {
-      font-size: 48px;
-      margin-bottom: 16px;
-    }
-
-    .hero p {
-      font-size: 20px;
-      line-height: 1.6;
-      color: #4b5563;
-      max-width: 700px;
-    }
-
-    .product {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 0 24px 80px;
-    }
-
-    .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 16px;
-      padding: 32px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-    }
-
-    .card h2 {
-      font-size: 32px;
-      margin-top: 0;
-    }
-
-    .card p {
+    .product-description {
+      margin: 0;
+      max-width: 570px;
+      color: var(--muted);
       font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .product-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .future-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .future-card {
+      min-height: 215px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #ffffff;
+    }
+
+    .future-card.placeholder {
+      border-style: dashed;
+      background: #fafbfc;
+    }
+
+    .future-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--purple-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--purple);
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 25px;
+    }
+
+    .future-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .future-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    .principle {
+      padding-top: 24px;
+      border-top: 3px solid var(--purple-soft);
+    }
+
+    .principle:nth-child(2) {
+      border-color: var(--green-soft);
+    }
+
+    .principle h3 {
+      margin: 0 0 12px;
+      font-size: 19px;
+    }
+
+    .principle p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
       line-height: 1.7;
-      color: #4b5563;
-    }
-
-    .links {
-      margin-top: 28px;
-    }
-
-    .links a {
-      display: inline-block;
-      margin-right: 20px;
-      margin-bottom: 10px;
-      color: #4f46e5;
-      font-weight: 600;
-      text-decoration: none;
     }
 
     footer {
-      border-top: 1px solid #e5e7eb;
-      background: #ffffff;
-      padding: 30px 24px;
-      text-align: center;
-      color: #6b7280;
+      background: #151a28;
+      color: #ffffff;
+    }
+
+    .footer-inner {
+      padding: 58px 0 34px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 50px;
+      padding-bottom: 45px;
+    }
+
+    .footer-brand {
+      max-width: 440px;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand p {
+      margin: 0;
+      color: #aeb6c7;
+      line-height: 1.65;
       font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-content: flex-start;
+    }
+
+    .footer-links a {
+      color: #d6dbea;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .footer-bottom {
+      padding-top: 26px;
+      border-top: 1px solid #2c3242;
+      color: #8f98aa;
+      font-size: 13px;
+    }
+
+    @media (max-width: 850px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding-top: 65px;
+      }
+
+      .hero-visual {
+        min-height: 320px;
+      }
+
+      .product-card {
+        grid-template-columns: 1fr;
+      }
+
+      .product-content {
+        padding: 40px;
+      }
+
+      .future-grid,
+      .principles {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .container {
+        width: min(100% - 32px, 1120px);
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .nav-links a:not(:last-child) {
+        display: none;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      .hero-copy {
+        font-size: 18px;
+      }
+
+      .visual-orb {
+        width: 285px;
+        height: 285px;
+      }
+
+      .visual-card {
+        width: 215px;
+        min-height: 215px;
+      }
+
+      .visual-card img {
+        width: 145px;
+        height: 145px;
+      }
+
+      .section {
+        padding: 75px 0;
+      }
+
+      .product-visual {
+        padding: 45px 25px;
+      }
+
+      .product-content {
+        padding: 34px 26px 40px;
+      }
+
+      .product-content h3 {
+        font-size: 36px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <header>
-    <div class="nav">
-      <div class="company">
-        Independent Holdings, LLC
-      </div>
+<header>
+  <div class="container nav">
+
+    <a class="brand" href="/">
+      Independent Holdings, LLC
+    </a>
+
+    <nav class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="thinkwithme/">ThinkWithMe</a>
+    </nav>
+
+  </div>
+</header>
+
+
+<main>
+
+  <section class="hero">
+
+    <div class="container hero-inner">
 
       <div>
-        <a href="thinkwithme/privacy/">Privacy</a>
-        <a href="thinkwithme/delete-account/">Account Deletion</a>
-      </div>
-    </div>
-  </header>
 
-  <main>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Independent Holdings, LLC
+        </div>
 
-    <section class="hero">
-      <h1>Independent Holdings, LLC</h1>
+        <h1>
+          Thoughtful technology for real-world problems.
+        </h1>
 
-      <p>
-        Independent Holdings, LLC develops and operates technology
-        products designed to create practical, thoughtful experiences
-        for individuals and families.
-      </p>
-    </section>
-
-    <section class="product">
-      <div class="card">
-
-        <h2>ThinkWithMe</h2>
-
-        <p>
-          ThinkWithMe is a guided learning application designed to help
-          students work through homework questions by encouraging
-          reasoning, understanding, and problem-solving instead of simply
-          providing answers.
+        <p class="hero-copy">
+          We build focused technology products that make complex
+          experiences simpler, more useful, and more human.
         </p>
 
-        <p>
-          Parents can connect with their student's learning experience
-          through a dedicated parent experience, including learning
-          settings, activity information, and support when a student
-          requests help.
-        </p>
+        <div class="hero-actions">
 
-        <p>
-          ThinkWithMe is operated by Independent Holdings, LLC.
-        </p>
+          <a class="button button-primary" href="#products">
+            Explore our products
+          </a>
 
-        <div class="links">
-          <a href="thinkwithme/privacy/">Privacy Policy</a>
-          <a href="thinkwithme/delete-account/">Account Deletion</a>
+          <a class="button button-secondary" href="#about">
+            About Independent Holdings
+          </a>
+
         </div>
 
       </div>
-    </section>
 
-  </main>
 
-  <footer>
-    &copy; 2026 Independent Holdings, LLC. All rights reserved.
-  </footer>
+      <div class="hero-visual">
+
+        <div class="visual-orb">
+
+          <div class="visual-card">
+            <img
+              src="thinkwithme_icon.png"
+              alt="ThinkWithMe app icon"
+            >
+          </div>
+
+        </div>
+
+        <div class="floating-dot dot-one"></div>
+        <div class="floating-dot dot-two"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="section section-white" id="products">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="section-label">
+          Our Products
+        </div>
+
+        <h2>
+          Technology built with a clear purpose.
+        </h2>
+
+        <p>
+          Independent Holdings develops products around meaningful
+          problems where thoughtful software can create a better
+          experience.
+        </p>
+
+      </div>
+
+
+      <article class="product-card">
+
+        <div class="product-visual">
+
+          <img
+            class="product-icon"
+            src="thinkwithme_icon.png"
+            alt="ThinkWithMe"
+          >
+
+        </div>
+
+
+        <div class="product-content">
+
+          <div class="product-tag">
+            Education
+          </div>
+
+          <h3>
+            ThinkWithMe
+          </h3>
+
+          <div class="product-subtitle">
+            Help them learn it, not just answer it.
+          </div>
+
+          <p class="product-description">
+            ThinkWithMe is a guided learning application that helps
+            students work through homework using questions, explanations,
+            and adaptive guidance designed to encourage understanding
+            and problem-solving.
+          </p>
+
+          <div class="product-actions">
+
+            <a
+              class="button button-primary"
+              href="thinkwithme/"
+            >
+              Explore ThinkWithMe
+            </a>
+
+            <a
+              class="button button-secondary"
+              href="thinkwithme/privacy/"
+            >
+              Privacy Policy
+            </a>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <section class="section">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="section-label">
+          What's Next
+        </div>
+
+        <h2>
+          Built for more than one idea.
+        </h2>
+
+        <p>
+          ThinkWithMe is our first featured product. Independent
+          Holdings is structured to develop, launch, and support
+          additional technology products over time.
+        </p>
+
+      </div>
+
+
+      <div class="future-grid">
+
+        <div class="future-card">
+
+          <div class="future-icon">
+            T
+          </div>
+
+          <h3>ThinkWithMe</h3>
+
+          <p>
+            Guided learning technology designed to help students
+            reason through their work while keeping parents connected.
+          </p>
+
+        </div>
+
+
+        <div class="future-card placeholder">
+
+          <div class="future-icon">
+            +
+          </div>
+
+          <h3>Future Product</h3>
+
+          <p>
+            Reserved for the next Independent Holdings product
+            built around a problem worth solving.
+          </p>
+
+        </div>
+
+
+        <div class="future-card placeholder">
+
+          <div class="future-icon">
+            +
+          </div>
+
+          <h3>Future Product</h3>
+
+          <p>
+            Our portfolio can grow without changing the company
+            foundation behind the products.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="section section-white" id="about">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="section-label">
+          How We Build
+        </div>
+
+        <h2>
+          Useful first. Thoughtful throughout.
+        </h2>
+
+      </div>
+
+
+      <div class="principles">
+
+        <div class="principle">
+
+          <h3>
+            Solve something real
+          </h3>
+
+          <p>
+            Products should begin with a meaningful problem and
+            provide a clear reason for people to use them.
+          </p>
+
+        </div>
+
+
+        <div class="principle">
+
+          <h3>
+            Keep people at the center
+          </h3>
+
+          <p>
+            Technology should reduce friction and support people,
+            not make everyday experiences unnecessarily complicated.
+          </p>
+
+        </div>
+
+
+        <div class="principle">
+
+          <h3>
+            Build responsibly
+          </h3>
+
+          <p>
+            Privacy, security, transparency, and thoughtful product
+            decisions are part of the product itself.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<footer>
+
+  <div class="container footer-inner">
+
+    <div class="footer-top">
+
+      <div class="footer-brand">
+
+        <strong>
+          Independent Holdings, LLC
+        </strong>
+
+        <p>
+          Developing thoughtful technology products for real-world
+          problems.
+        </p>
+
+      </div>
+
+
+      <div class="footer-links">
+
+        <a href="thinkwithme/">
+          ThinkWithMe
+        </a>
+
+        <a href="thinkwithme/privacy/">
+          Privacy
+        </a>
+
+        <a href="thinkwithme/delete-account/">
+          Account Deletion
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+      &copy; 2026 Independent Holdings, LLC. All rights reserved.
+    </div>
+
+  </div>
+
+</footer>
 
 </body>
 </html>
