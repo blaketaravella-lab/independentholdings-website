@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ThinkWithMe | Guided Learning for Students</title>
+
+  <meta
+    name="description"
+    content="ThinkWithMe is a guided learning app that helps students work through homework with adaptive tutoring, visual support, voice interaction, and connected parent assistance."
+  >
+
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #687087;
+      --line: #e6e8ef;
+      --surface: #ffffff;
+      --background: #f8f9fc;
+
+      --purple: #7657f5;
+      --purple-dark: #5a3ed9;
+      --purple-soft: #f0ecff;
+
+      --green: #31c96f;
+      --green-dark: #15964a;
+      --green-soft: #eaf9f0;
+
+      --shadow:
+        0 22px 60px rgba(40, 35, 90, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        Inter,
+        ui-sans-serif,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      color: var(--ink);
+      background: var(--background);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255,255,255,0.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand-wrap img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+    }
+
+    .brand-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .nav-links a:hover {
+      color: var(--purple);
+    }
+
+    .company-link {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink) !important;
+      background: #fff;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(
+          circle at 78% 18%,
+          rgba(118, 87, 245, 0.17),
+          transparent 31%
+        ),
+        radial-gradient(
+          circle at 88% 75%,
+          rgba(49, 201, 111, 0.16),
+          transparent 30%
+        ),
+        linear-gradient(
+          180deg,
+          #ffffff 0%,
+          #f9f9fd 100%
+        );
+    }
+
+    .hero-grid {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 70px;
+      padding: 85px 0 95px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(52px, 6vw, 82px);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      max-width: 760px;
+    }
+
+    .hero h1 span {
+      color: var(--purple);
+    }
+
+    .hero-copy {
+      margin: 28px 0 0;
+      max-width: 670px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.72;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 800;
+      transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button-primary {
+      background: var(--purple);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(118, 87, 245, 0.23);
+    }
+
+    .button-primary:hover {
+      background: var(--purple-dark);
+    }
+
+    .button-secondary {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .hero-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 440px;
+      position: relative;
+    }
+
+    .hero-orb {
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background:
+        linear-gradient(
+          145deg,
+          rgba(118, 87, 245, 0.13),
+          rgba(49, 201, 111, 0.16)
+        );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-card {
+      width: 285px;
+      min-height: 335px;
+      border-radius: 34px;
+      background: #fff;
+      border: 1px solid rgba(118,87,245,0.12);
+      box-shadow: 0 34px 80px rgba(44,35,105,0.18);
+      padding: 32px;
+      transform: rotate(2deg);
+    }
+
+    .app-card img {
+      width: 118px;
+      height: 118px;
+      display: block;
+      margin: 5px auto 26px;
+      border-radius: 28px;
+    }
+
+    .mini-label {
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .app-card h3 {
+      margin: 8px 0 10px;
+      font-size: 25px;
+      letter-spacing: -0.03em;
+    }
+
+    .app-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .floating-chip {
+      position: absolute;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 750;
+      box-shadow: 0 12px 35px rgba(34,37,70,0.10);
+    }
+
+    .chip-one {
+      top: 45px;
+      right: 0;
+      color: var(--purple);
+    }
+
+    .chip-two {
+      bottom: 58px;
+      left: 12px;
+      color: var(--green-dark);
+    }
+
+    .section {
+      padding: 100px 0;
+    }
+
+    .section-white {
+      background: #fff;
+    }
+
+    .section-heading {
+      max-width: 760px;
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(36px, 4vw, 52px);
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+    }
+
+    .section-heading p {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.72;
+    }
+
+    .journey {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .journey-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      min-height: 250px;
+      box-shadow: 0 14px 32px rgba(31,32,56,0.04);
+    }
+
+    .step-number {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 850;
+      margin-bottom: 24px;
+    }
+
+    .journey-card:nth-child(even) .step-number {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .journey-card h3 {
+      margin: 0 0 11px;
+      font-size: 20px;
+    }
+
+    .journey-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      border-radius: 24px;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 34px;
+      min-height: 280px;
+    }
+
+    .feature-card.highlight-purple {
+      background:
+        linear-gradient(
+          145deg,
+          #f5f2ff 0%,
+          #ffffff 75%
+        );
+    }
+
+    .feature-card.highlight-green {
+      background:
+        linear-gradient(
+          145deg,
+          #effaf3 0%,
+          #ffffff 75%
+        );
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--purple-soft);
+      color: var(--purple);
+      font-size: 23px;
+      font-weight: 850;
+      margin-bottom: 24px;
+    }
+
+    .feature-card.highlight-green .feature-icon {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .feature-card h3 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      letter-spacing: -0.025em;
+    }
+
+    .feature-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.72;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .audience-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 38px;
+      box-shadow: var(--shadow);
+    }
+
+    .audience-card h3 {
+      margin: 0 0 12px;
+      font-size: 30px;
+      letter-spacing: -0.03em;
+    }
+
+    .audience-card p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .audience-card ul {
+      padding-left: 20px;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .audience-student {
+      border-top: 5px solid var(--purple);
+    }
+
+    .audience-parent {
+      border-top: 5px solid var(--green);
+    }
+
+    .privacy-section {
+      background:
+        linear-gradient(
+          135deg,
+          #171c2d 0%,
+          #23223d 60%,
+          #1a2b27 100%
+        );
+      color: #fff;
+    }
+
+    .privacy-section .section-label {
+      color: #a99cff;
+    }
+
+    .privacy-section .section-heading p {
+      color: #c5cad8;
+    }
+
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .privacy-card {
+      border-radius: 20px;
+      padding: 28px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    .privacy-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+    }
+
+    .privacy-card p {
+      margin: 0;
+      color: #c8cedb;
+      line-height: 1.68;
+      font-size: 15px;
+    }
+
+    .cta {
+      padding: 100px 0;
+      text-align: center;
+      background:
+        radial-gradient(
+          circle at 40% 0%,
+          rgba(118,87,245,0.16),
+          transparent 34%
+        ),
+        radial-gradient(
+          circle at 70% 100%,
+          rgba(49,201,111,0.15),
+          transparent 35%
+        ),
+        #fff;
+    }
+
+    .cta-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .cta img {
+      width: 92px;
+      height: 92px;
+      border-radius: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 20px 45px rgba(60,50,140,0.14);
+    }
+
+    .cta h2 {
+      margin-bottom: 18px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    footer {
+      background: #151a28;
+      color: #fff;
+    }
+
+    .footer-inner {
+      padding: 55px 0 30px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 50px;
+      padding-bottom: 40px;
+    }
+
+    .footer-brand {
+      max-width: 430px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-logo img {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+    }
+
+    .footer-logo strong {
+      font-size: 18px;
+    }
+
+    .footer-brand p {
+      margin: 0;
+      color: #aeb6c7;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-content: flex-start;
+    }
+
+    .footer-links a {
+      color: #d6dbea;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .footer-bottom {
+      padding-top: 25px;
+      border-top: 1px solid #2c3242;
+      color: #8f98aa;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+
+      .journey {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .privacy-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 390px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 32px, 1120px);
+      }
+
+      .nav-links a:not(.company-link) {
+        display: none;
+      }
+
+      h1 {
+        font-size: 50px;
+      }
+
+      .hero-copy {
+        font-size: 18px;
+      }
+
+      .hero-orb {
+        width: 310px;
+        height: 310px;
+      }
+
+      .app-card {
+        width: 235px;
+        min-height: 285px;
+      }
+
+      .journey,
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 76px 0;
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+
+    <a class="brand-wrap" href="../">
+      <img src="../thinkwithme_icon.png" alt="ThinkWithMe">
+      <span class="brand-name">ThinkWithMe</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#features">Features</a>
+      <a href="#families">For Families</a>
+      <a class="company-link" href="../">
+        Independent Holdings
+      </a>
+    </nav>
+
+  </div>
+</header>
+
+
+<main>
+
+  <section class="hero">
+
+    <div class="container hero-grid">
+
+      <div>
+
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          Guided learning for real homework
+        </div>
+
+        <h1>
+          Help them <span>learn it</span>, not just answer it.
+        </h1>
+
+        <p class="hero-copy">
+          ThinkWithMe helps students work through homework with
+          adaptive guidance, explanations, questions, visual support,
+          and parent connection when they truly need a little extra help.
+        </p>
+
+        <div class="hero-actions">
+
+          <a class="button button-primary" href="#how-it-works">
+            See how it works
+          </a>
+
+          <a class="button button-secondary" href="#families">
+            Built for students and parents
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div class="hero-visual">
+
+        <div class="hero-orb">
+
+          <div class="app-card">
+
+            <img
+              src="../thinkwithme_icon.png"
+              alt="ThinkWithMe app icon"
+            >
+
+            <div class="mini-label">
+              ThinkWithMe
+            </div>
+
+            <h3>
+              One question at a time.
+            </h3>
+
+            <p>
+              Snap the homework problem, choose what you're working on,
+              and get guided help designed around understanding.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="floating-chip chip-one">
+          Adaptive guidance
+        </div>
+
+        <div class="floating-chip chip-two">
+          Parent-connected
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="section section-white" id="how-it-works">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="section-label">
+          How It Works
+        </div>
+
+        <h2>
+          From homework question to understanding.
+        </h2>
+
+        <p>
+          ThinkWithMe keeps the experience focused on the student's
+          actual work and guides them through the thinking instead of
+          immediately giving away the answer.
+        </p>
+
+      </div>
+
+
+      <div class="journey">
+
+        <div class="journey-card">
+
+          <div class="step-number">
+            1
+          </div>
+
+          <h3>
+            Capture the question
+          </h3>
+
+          <p>
+            Take a photo of the homework or choose an existing image.
+            ThinkWithMe identifies the questions available to work on.
+          </p>
+
+        </div>
+
+
+        <div class="journey-card">
+
+          <div class="step-number">
+            2
+          </div>
+
+          <h3>
+            Choose the problem
+          </h3>
+
+          <p>
+            The student confirms exactly which question they want help
+            with so the tutoring session stays focused.
+          </p>
+
+        </div>
+
+
+        <div class="journey-card">
+
+          <div class="step-number">
+            3
+          </div>
+
+          <h3>
+            Think it through
+          </h3>
+
+          <p>
+            Guided questions, hints, explanations, and visual working
+            support help the student reason through the problem.
+          </p>
+
+        </div>
+
+
+        <div class="journey-card">
+
+          <div class="step-number">
+            4
+          </div>
+
+          <h3>
+            Get help when needed
+          </h3>
+
+          <p>
+            If the student gets truly stuck, ThinkWithMe can bring a
+            connected parent into the loop without ending the learning flow.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="section" id="features">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="section-label">
+          Built Around Learning
+        </div>
+
+        <h2>
+          Guidance that adapts to the student.
+        </h2>
+
+        <p>
+          ThinkWithMe is designed to support how students actually work
+          through difficult questions, including moments when they need
+          another explanation, a visual cue, or a different way to respond.
+        </p>
+
+      </div>
+
+
+      <div class="feature-grid">
+
+        <div class="feature-card highlight-purple">
+
+          <div class="feature-icon">
+            ?
+          </div>
+
+          <h3>
+            Adaptive tutoring
+          </h3>
+
+          <p>
+            The tutoring experience responds to the student's answers and
+            can offer hints, easier steps, or another explanation when the
+            first approach does not click.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card highlight-green">
+
+          <div class="feature-icon">
+            A
+          </div>
+
+          <h3>
+            Guided choices
+          </h3>
+
+          <p>
+            Students are guided through structured answer choices that keep
+            the lesson moving while encouraging them to reason through each
+            step.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            V
+          </div>
+
+          <h3>
+            Visual working area
+          </h3>
+
+          <p>
+            Problems that benefit from visual support can include an
+            interactive working area that highlights the current step
+            without revealing future steps or the final answer.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            M
+          </div>
+
+          <h3>
+            Voice interaction
+          </h3>
+
+          <p>
+            Students can listen to tutor guidance and use push-to-talk voice
+            input when speaking an answer is easier than typing it.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            P
+          </div>
+
+          <h3>
+            Parent help requests
+          </h3>
+
+          <p>
+            When a student reaches the point where human help would be
+            valuable, ThinkWithMe can notify the connected Parent experience
+            and route them to the exact help request.
+          </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+          <div class="feature-icon">
+            H
+          </div>
+
+          <h3>
+            Learning history
+          </h3>
+
+          <p>
+            Recent homework sessions give families continuity across
+            learning experiences and make it easier to revisit previous work.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="section section-white" id="families">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="section-label">
+          For Students and Parents
+        </div>
+
+        <h2>
+          Student independence with Parent connection.
+        </h2>
+
+        <p>
+          ThinkWithMe is built around two experiences that work together:
+          a focused Student experience for learning and a Parent experience
+          for connection, controls, and support.
+        </p>
+
+      </div>
+
+
+      <div class="two-column">
+
+        <div class="audience-card audience-student">
+
+          <h3>
+            For Students
+          </h3>
+
+          <p>
+            A simple learning experience focused on one homework problem
+            at a time.
+          </p>
+
+          <ul>
+            <li>Homework photo capture</li>
+            <li>Question selection and confirmation</li>
+            <li>Guided tutoring</li>
+            <li>Hints and alternate explanations</li>
+            <li>Voice responses</li>
+            <li>Visual working support</li>
+            <li>Parent help when needed</li>
+          </ul>
+
+        </div>
+
+
+        <div class="audience-card audience-parent">
+
+          <h3>
+            For Parents
+          </h3>
+
+          <p>
+            A connected experience that helps Parents stay involved without
+            needing to sit beside every homework session.
+          </p>
+
+          <ul>
+            <li>Family and Student management</li>
+            <li>Secure device pairing</li>
+            <li>Learning settings</li>
+            <li>Student help notifications</li>
+            <li>Recent homework visibility</li>
+            <li>Privacy and data controls</li>
+            <li>Account and consent management</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="section privacy-section">
+
+    <div class="container">
+
+      <div class="section-heading">
+
+        <div class="section-label">
+          Designed With Families in Mind
+        </div>
+
+        <h2>
+          Privacy and control are part of the product.
+        </h2>
+
+        <p>
+          ThinkWithMe uses a Parent-managed family model and includes
+          controls designed around Student access, connected devices,
+          consent, privacy, and account deletion.
+        </p>
+
+      </div>
+
+
+      <div class="privacy-grid">
+
+        <div class="privacy-card">
+
+          <h3>
+            Parent-managed access
+          </h3>
+
+          <p>
+            Student devices connect to an authorized family relationship
+            rather than operating as unrestricted standalone accounts.
+          </p>
+
+        </div>
+
+
+        <div class="privacy-card">
+
+          <h3>
+            Purpose-focused data
+          </h3>
+
+          <p>
+            Homework information, tutoring responses, and related data are
+            used to provide and support the learning experience described
+            in our Privacy Policy.
+          </p>
+
+        </div>
+
+
+        <div class="privacy-card">
+
+          <h3>
+            Clear deletion controls
+          </h3>
+
+          <p>
+            Parents can manage account and data deletion through
+            ThinkWithMe and through our public account-deletion resource.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="cta">
+
+    <div class="container cta-inner">
+
+      <img
+        src="../thinkwithme_icon.png"
+        alt="ThinkWithMe"
+      >
+
+      <h2>
+        Learning help should still feel like learning.
+      </h2>
+
+      <p>
+        ThinkWithMe is designed to give students support without taking
+        the thinking away from them.
+      </p>
+
+      <div class="hero-actions" style="justify-content:center;">
+
+        <a
+          class="button button-primary"
+          href="privacy/"
+        >
+          Privacy Policy
+        </a>
+
+        <a
+          class="button button-secondary"
+          href="delete-account/"
+        >
+          Account Deletion
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<footer>
+
+  <div class="container footer-inner">
+
+    <div class="footer-top">
+
+      <div class="footer-brand">
+
+        <div class="footer-logo">
+          <img src="../thinkwithme_icon.png" alt="ThinkWithMe">
+          <strong>ThinkWithMe</strong>
+        </div>
+
+        <p>
+          ThinkWithMe is a guided learning application operated by
+          Independent Holdings, LLC.
+        </p>
+
+      </div>
+
+
+      <div class="footer-links">
+
+        <a href="../">
+          Independent Holdings
+        </a>
+
+        <a href="privacy/">
+          Privacy Policy
+        </a>
+
+        <a href="delete-account/">
+          Account Deletion
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+      &copy; 2026 Independent Holdings, LLC. All rights reserved.
+    </div>
+
+  </div>
+
+</footer>
+
+</body>
+</html>
