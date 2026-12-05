@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedro Card Game Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121412);--ink:light-dark(#1a1817,#ece9e6);--muted:light-dark(#5b5652,#a8a29d);--felt:light-dark(#0f5132,#0b3a24);--red:light-dark(#b3122e,#ff6b7f);--line:light-dark(#e6e1dc,#2a2c2a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:var(--red)}
+.hero{background:var(--felt);color:#fff;padding:clamp(28px,5vw,64px) max(5vw,18px)}
+.hero .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-weight:800;font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.hero p{margin:0;max-width:44ch;color:#d8eadf}
+.fan{width:100%;height:auto;max-height:260px}
+@media(max-width:600px){.hero .in{grid-template-columns:1fr}}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,18px)}
+h2{font-size:24px;font-weight:800;margin:36px 0 10px}
+.contact{border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.contact strong{display:block;font-size:19px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+details p,details ul{margin:8px 0 0;color:var(--ink);max-width:68ch}
+footer{color:var(--muted);font-size:14px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+<div><h1>Pedro – Card Game support</h1><p>Help with your account, your games, and the app. Laissez les bons temps rouler.</p></div>
+<svg class="fan" viewBox="0 0 360 230" role="img" aria-label="A fanned hand of four playing cards">
+<defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity=".35"/></filter>
+<g id="c"><rect x="-48" y="-150" width="96" height="140" rx="9" fill="#fff" stroke="#d9d4cf"/></g></defs>
+<g transform="translate(180 215)" filter="url(#sh)">
+<g transform="rotate(-27)"><use href="#c"/><text x="-38" y="-124" font-size="22" font-weight="800" fill="#b3122e" font-family="Libre Franklin,sans-serif">5</text><text x="0" y="-62" font-size="44" text-anchor="middle" fill="#b3122e">♥</text></g>
+<g transform="rotate(-9)"><use href="#c"/><text x="-38" y="-124" font-size="22" font-weight="800" fill="#b3122e" font-family="Libre Franklin,sans-serif">5</text><text x="0" y="-62" font-size="44" text-anchor="middle" fill="#b3122e">♦</text></g>
+<g transform="rotate(9)"><use href="#c"/><text x="-38" y="-124" font-size="22" font-weight="800" fill="#1a1817" font-family="Libre Franklin,sans-serif">J</text><text x="0" y="-62" font-size="44" text-anchor="middle" fill="#1a1817">♠</text></g>
+<g transform="rotate(27)"><use href="#c"/><text x="-38" y="-124" font-size="22" font-weight="800" fill="#1a1817" font-family="Libre Franklin,sans-serif">A</text><text x="0" y="-62" font-size="44" text-anchor="middle" fill="#1a1817">♣</text></g>
+</g></svg>
+</div></header>
+<main>
+<section class="contact">
+<strong>Contact us</strong>
+Email <a href="mailto:admin@independentholdings-llc.com">admin@independentholdings-llc.com</a>. Include your account email, your iPhone model and iOS version, and what happened. We usually reply within two business days.
+</section>
+
+<h2>Common questions</h2>
+<details><summary>Do I need an account?</summary><p>No. You can play solo against the computer without one. You need a free account for multiplayer, clans, and stats saved to your profile.</p></details>
+<details><summary>How do I create an account or sign in?</summary><p>Open Pedro and follow the sign-in screen using your email address. If a sign-in email doesn't arrive within a few minutes, check your spam or junk folder, then try again.</p></details>
+<details><summary>How do I delete my account?</summary><p>Use the delete account option in the app. You can also email us from the address on your account and we'll delete it for you. Deleting your account removes your profile and game history.</p></details>
+<details><summary>What are the basic rules of Pedro?</summary>
+<p>Pedro is a trick-taking game played across Louisiana, usually by four players in two teams.</p>
+<ul>
+<li>Each player is dealt cards and bids for the right to name trump.</li>
+<li>After trump is named, players discard non-trump cards and draw back up to six.</li>
+<li>Points come from high, low, jack and game, plus the two Pedros: the 5 of trump and the 5 of the same color, worth 5 each.</li>
+<li>The bidding team must make its bid or is set back. The first team to the target score wins.</li>
+</ul>
+<p>House rules vary by family and parish. The app explains the exact rules it uses.</p></details>
+<details><summary>The app crashed or a game froze. What should I do?</summary><p>Close Pedro completely and reopen it, and make sure you're on the latest version from the App Store. If it keeps happening, email us with what you were doing when it happened.</p></details>
+<details><summary>How do I play with friends?</summary><p>Tap Multiplayer, then Create Private Table and share the invite code or link. Friends enter it under Join Friends. To play strangers, use Quick Match. You can also play Solo against the computer.</p></details>
+<details><summary>How do I report or block a player?</summary><p>If someone uses an offensive name, photo, or clan name, email us with their display name and what happened, and we'll review it within 24 hours.</p></details>
+<details><summary>Does Pedro work on iPad?</summary><p>Pedro is built for iPhone.</p></details>
+<details><summary>Is Pedro free?</summary><p>Yes, Pedro is free to download and play.</p></details>
+
+<h2>Privacy</h2>
+<p>Read how we handle your information in the <a href="/pedro/privacy/">Pedro Privacy Policy</a>.</p>
+
+<footer>© 2026 Independent Holdings LLC</footer>
+</main>
+</body>
+</html>
